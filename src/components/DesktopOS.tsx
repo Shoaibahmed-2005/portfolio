@@ -55,7 +55,7 @@ const WINDOWS: WindowConfig[] = [
     title: "About Me",
     label: "About Me",
     icon: User,
-    initialPos: { x: 110, y: 72 },
+    initialPos: { x: 110, y: 18 },
     widthClass: "md:w-[700px]",
   },
   {
@@ -63,7 +63,7 @@ const WINDOWS: WindowConfig[] = [
     title: "Featured Projects (Top 5)",
     label: "Featured",
     icon: Star,
-    initialPos: { x: 145, y: 80 },
+    initialPos: { x: 145, y: 24 },
     widthClass: "md:w-[800px]",
   },
   {
@@ -71,7 +71,7 @@ const WINDOWS: WindowConfig[] = [
     title: "All Projects",
     label: "Projects",
     icon: FolderGit2,
-    initialPos: { x: 165, y: 70 },
+    initialPos: { x: 165, y: 16 },
     widthClass: "md:w-[860px]",
   },
   {
@@ -79,7 +79,7 @@ const WINDOWS: WindowConfig[] = [
     title: "Experience (Year by Year)",
     label: "Experience",
     icon: Briefcase,
-    initialPos: { x: 185, y: 88 },
+    initialPos: { x: 185, y: 30 },
     widthClass: "md:w-[740px]",
   },
   {
@@ -87,7 +87,7 @@ const WINDOWS: WindowConfig[] = [
     title: "Skills, Education & Certifications",
     label: "Skills & Edu",
     icon: GraduationCap,
-    initialPos: { x: 175, y: 92 },
+    initialPos: { x: 175, y: 26 },
     widthClass: "md:w-[760px]",
   },
   {
@@ -95,7 +95,7 @@ const WINDOWS: WindowConfig[] = [
     title: "Resume",
     label: "Resume",
     icon: FileText,
-    initialPos: { x: 205, y: 82 },
+    initialPos: { x: 205, y: 20 },
     widthClass: "md:w-[740px]",
   },
   {
@@ -103,7 +103,7 @@ const WINDOWS: WindowConfig[] = [
     title: "Connect With Me",
     label: "Connect",
     icon: Mail,
-    initialPos: { x: 235, y: 100 },
+    initialPos: { x: 235, y: 36 },
     widthClass: "md:w-[580px]",
   },
 ];
@@ -255,10 +255,12 @@ export function DesktopOS() {
             onToggleFullScreen={() => setIsFullScreen((prev) => !prev)}
           />
 
-          {/* Big Bold White Marquee Ticker running BEHIND Shoaib on Desktop */}
+          {/* Workspace Area strictly between Top Navbar and Bottom Taskbar */}
+          <div className="relative flex flex-1 flex-col overflow-hidden">
+          {/* Big Bold White Marquee Ticker running BEHIND Shoaib on Desktop (md+) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[22%] z-0 select-none overflow-hidden"
+            className="pointer-events-none absolute inset-x-0 top-[22%] z-0 hidden select-none overflow-hidden md:block"
           >
             <div className="animate-marquee whitespace-nowrap">
               <span className="mx-6 text-[50px] font-black uppercase tracking-tighter text-white/90 sm:text-[80px] lg:text-[106px]">
@@ -278,9 +280,9 @@ export function DesktopOS() {
             </div>
           </div>
 
-          {/* Permanent Right-Side Photo 2 (hidden when About Me window with Photo 1 is open) */}
+          {/* Permanent Right-Side Photo 2 on Desktop (md+) (hidden when About Me window is open) */}
           <div
-            className={`pointer-events-none absolute right-0 bottom-12 z-10 flex w-full justify-end transition-opacity duration-300 md:right-4 lg:right-8 ${
+            className={`pointer-events-none absolute right-0 bottom-0 z-10 hidden w-full justify-end transition-opacity duration-300 md:right-4 md:flex lg:right-8 ${
               isAboutVisible ? "opacity-0" : "opacity-100"
             }`}
           >
@@ -288,7 +290,7 @@ export function DesktopOS() {
               <ProtectedImage
                 src={profile.photos.desktop}
                 alt="Shoaib Ahmed Sheriff speaking at an event"
-                className="h-[260px] w-[280px] sm:h-[360px] sm:w-[400px] lg:h-[460px] lg:w-[500px]"
+                className="h-[360px] w-[400px] lg:h-[460px] lg:w-[500px]"
                 imgClassName="h-full w-full object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)]"
               />
               <div
@@ -299,11 +301,38 @@ export function DesktopOS() {
           </div>
 
           {/* Main Desktop Workspace */}
-          <main className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 py-5 pb-20 sm:px-6">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <main className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 py-4 pb-6 sm:px-6 md:py-5">
+            {/* Mobile-Only Clean Hero Band (Marquee + Unobstructed Photo 2) */}
+            {!isAboutVisible && (
+              <div className="relative mb-4 overflow-hidden rounded-xl border border-[#f3efe6]/20 bg-[#152019]/50 pt-3 md:hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-5 z-0 select-none overflow-hidden"
+                >
+                  <div className="animate-marquee whitespace-nowrap">
+                    <span className="mx-4 text-4xl font-black uppercase tracking-tighter text-white/85">
+                      {profile.marqueeText}
+                    </span>
+                    <span className="mx-4 text-4xl font-black uppercase tracking-tighter text-white/85">
+                      {profile.marqueeText}
+                    </span>
+                  </div>
+                </div>
+                <div className="relative z-10 flex justify-center">
+                  <ProtectedImage
+                    src={profile.photos.desktop}
+                    alt="Shoaib Ahmed Sheriff speaking at an event"
+                    className="h-56 w-64"
+                    imgClassName="h-full w-full object-contain object-bottom drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
               {/* Larger Desktop Icons Grid */}
               <div className="md:col-span-5 lg:col-span-4">
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-3 md:gap-3.5">
+                <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-3 md:gap-3.5">
                   {WINDOWS.map((win) => {
                     const Icon = win.icon;
                     const isOpen = openWindows.includes(win.id);
@@ -330,9 +359,9 @@ export function DesktopOS() {
                 </div>
               </div>
 
-              {/* Desktop Identity Card */}
-              <div className="flex flex-col justify-end md:col-span-7 lg:col-span-8">
-                <div className="mt-4 max-w-md rounded-xl border-2 border-[#f3efe6]/30 bg-[#152019]/85 p-4 text-[#f3efe6] shadow-[4px_4px_0px_rgba(0,0,0,0.35)] backdrop-blur-md md:mt-0">
+              {/* Desktop Identity Card — positioned cleanly at bottom-left so marquee stays visible */}
+              <div className="flex flex-col justify-end md:col-span-7 lg:col-span-8 md:pt-56 lg:pt-64">
+                <div className="mt-2 max-w-md rounded-xl border-2 border-[#f3efe6]/30 bg-[#152019]/90 p-4 text-[#f3efe6] shadow-[4px_4px_0px_rgba(0,0,0,0.35)] backdrop-blur-md">
                   <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#c47d2b]">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{profile.location}</span>
@@ -699,13 +728,27 @@ export function DesktopOS() {
                     </div>
 
                     {profile.resumeUrl && (
-                      <div className="hidden overflow-hidden rounded-lg border-2 border-[#181a18] bg-white md:block">
-                        <iframe
-                          src={profile.resumeUrl}
-                          title="Resume of Shoaib Ahmed Sheriff"
-                          className="h-[420px] w-full"
-                        />
-                      </div>
+                      <>
+                        <div className="hidden overflow-hidden rounded-lg border-2 border-[#181a18] bg-white md:block">
+                          <iframe
+                            src={profile.resumeUrl}
+                            title="Resume of Shoaib Ahmed Sheriff"
+                            className="h-[420px] w-full"
+                          />
+                        </div>
+                        <div className="os-card space-y-2.5 rounded-lg p-4 md:hidden">
+                          <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#6b4423]">
+                            Resume Highlights
+                          </h4>
+                          <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#3a362e]">
+                            <li>B.Tech AI &amp; Data Science · GPA 9.0/10 (2027)</li>
+                            <li>3 Internships: DudeX Innovations, VayuMithra, FluentX</li>
+                            <li>1st Place (INR 45,000) — Odoo Hackathon (SunPower)</li>
+                            <li>Top 3% of 31,000 teams — Meta PyTorch Hackathon</li>
+                            <li>Top 6 Finalist — StockSense Inventory System</li>
+                          </ul>
+                        </div>
+                      </>
                     )}
                   </div>
                 )}
@@ -793,7 +836,7 @@ export function DesktopOS() {
 
           {/* Bottom Launch Drawer */}
           {launchOpen && (
-            <div className="absolute bottom-14 left-3 z-50 w-72 rounded-xl border-2 border-[#181a18] bg-[#f3efe6] p-3 text-[#1c1b18] shadow-[6px_6px_0px_rgba(10,14,11,0.5)]">
+            <div className="absolute bottom-2 left-3 z-50 w-72 rounded-xl border-2 border-[#181a18] bg-[#f3efe6] p-3 text-[#1c1b18] shadow-[6px_6px_0px_rgba(10,14,11,0.5)]">
               <div className="mb-2 border-b border-[#d4cab4] pb-2">
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#6b4423]">
                   Launch Menu
@@ -825,6 +868,9 @@ export function DesktopOS() {
               </div>
             </div>
           )}
+
+          {/* End Workspace Area */}
+          </div>
 
           {/* Bottom Taskbar with Launch + Open Tabs + Clear All */}
           <footer className="relative z-40 mt-auto border-t-2 border-[#181a18] bg-[#eae3d2]/95 px-3 py-2 text-[#1c1b18] backdrop-blur-md">

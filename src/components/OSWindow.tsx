@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Minus, Square, X } from "lucide-react";
 
 interface OSWindowProps {
@@ -27,9 +27,18 @@ export function OSWindow({
 }: OSWindowProps) {
   const [pos, setPos] = useState(initialPosition);
   const [maximized, setMaximized] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const handleDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (maximized || window.innerWidth < 768) return;
+    if (maximized || !isDesktop) return;
     if ((e.target as HTMLElement).closest("button")) return;
 
     onFocus();
@@ -38,7 +47,7 @@ export function OSWindow({
 
     const onMove = (moveEvent: PointerEvent) => {
       const nextX = Math.max(8, Math.min(window.innerWidth - 260, moveEvent.clientX - startX));
-      const nextY = Math.max(52, Math.min(window.innerHeight - 120, moveEvent.clientY - startY));
+      const nextY = Math.max(8, Math.min(window.innerHeight - 140, moveEvent.clientY - startY));
       setPos({ x: nextX, y: nextY });
     };
 
@@ -51,23 +60,27 @@ export function OSWindow({
     window.addEventListener("pointerup", onUp);
   };
 
-  const desktopStyle: React.CSSProperties = maximized
-    ? { zIndex, left: 12, top: 56, right: 12, bottom: 56 }
-    : {
-        zIndex,
-        left: `${pos.x}px`,
-        top: `${pos.y}px`,
-      };
+  const windowStyle: React.CSSProperties = !isDesktop
+    ? { zIndex }
+    : maximized
+      ? { zIndex, left: 10, top: 10, right: 10, bottom: 10 }
+      : {
+          zIndex,
+          left: `${pos.x}px`,
+          top: `${pos.y}px`,
+        };
 
   return (
     <section
       aria-label={title}
       onMouseDown={onFocus}
-      style={desktopStyle}
-      className={`os-window absolute flex flex-col overflow-hidden rounded-md transition-shadow ${
-        maximized
-          ? "inset-x-3 top-14 bottom-14"
-          : `inset-x-2 top-14 bottom-14 md:inset-auto ${widthClass} md:max-h-[calc(100%-116px)]`
+      style={windowStyle}
+      className={`os-window flex flex-col overflow-hidden rounded-md transition-shadow ${
+        !isDesktop
+          ? "fixed inset-x-2.5 top-14 bottom-16"
+          : maximized
+            ? "absolute inset-2.5"
+            : `absolute ${widthClass} md:max-h-[calc(100%-24px)]`
       }`}
     >
       {/* Window Title Bar */}
