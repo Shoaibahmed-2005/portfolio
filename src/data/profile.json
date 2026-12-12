@@ -1,0 +1,121 @@
+{
+  "name": "Shoaib Ahmed Sheriff",
+  "shortName": "Shoaib",
+  "location": "Chennai, TN — Open to relocating anywhere",
+  "email": "shoaibahmedsheriff2005@gmail.com",
+  "github": "https://github.com/Shoaibahmed-2005",
+  "huggingface": "https://huggingface.co/Shoaibahmedsheriff",
+  "linkedin": "https://linkedin.com/in/shoaib-ahmed-sheriff",
+  "resumeUrl": "/Resume_Shoaib_ahmed.pdf",
+  "photos": {
+    "about": "/photos/My Image 1.png",
+    "desktop": "/photos/My image 2.png"
+  },
+  "marqueeText": "SHOAIB AHMED SHERIFF · AI & DATA SCIENCE · CHENNAI · ENTERPRISE SOFTWARE & AI AGENTS ·",
+  "intro": "B.Tech in Artificial Intelligence and Data Science (GPA 9.0/10) with three internships across software, AI and data. Builds enterprise software (multi-tenant HRMS with automated payroll, ERP and inventory systems), AI agents and automated workflows (LLMs, RAG, LangChain, LangGraph, MCP) and cloud systems on AWS. Won 1st place at the Odoo Hackathon (INR 45,000), reached the Top 3% of 31,000 teams at Meta’s PyTorch hackathon and beat published AI results by 7.6%.",
+  "education": [
+    {
+      "degree": "B.Tech – Artificial Intelligence and Data Science",
+      "institution": "BS Abdur Rahman Crescent Institute of Science and Technology, Chennai",
+      "period": "2023 – 2027",
+      "gpa": "9.0 / 10",
+      "highlights": [
+        "Final-year undergraduate with three internships across software engineering, machine learning, and data analytics.",
+        "1st Place at Odoo Hackathon (INR 45,000) and Top 3% National Finalist at Meta's PyTorch Hackathon."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Development Intern",
+      "company": "DudeX Innovations | HRMS SaaS | Client HRMS",
+      "period": "Jun 2026 – Sep 2026",
+      "year": 2026,
+      "location": "Chennai, India",
+      "highlights": [
+        "Automated payroll for Indian businesses: built a multi-tenant HRMS SaaS with statutory payroll (PF, ESI, TDS, PT), Postgres row-level security and audited admin access.",
+        "Cut a client's recurring AI cost to zero with in-browser face-recognition attendance in a live HR system; CI/CD."
+      ]
+    },
+    {
+      "role": "Machine Learning Intern",
+      "company": "VayuMithra",
+      "period": "Jun 2025 – Sep 2025",
+      "year": 2025,
+      "location": "Chennai, India (Remote)",
+      "highlights": [
+        "Beat published state-of-the-art results by up to 7.6% with PyTorch forecasting models; fixed a data-leakage bug."
+      ]
+    },
+    {
+      "role": "Data Analyst Intern",
+      "company": "FluentX (SocioFitt.com)",
+      "period": "Jan 2025 – Jul 2025",
+      "year": 2025,
+      "location": "Chennai, India (Remote)",
+      "highlights": [
+        "Shaped product decisions by analysing user data in Python and presenting Power BI dashboards to stakeholders."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "SQL", "Java"]
+    },
+    {
+      "group": "AI & Automation",
+      "items": ["AI Agents", "LLMs (Gemini, OpenAI, Claude)", "RAG", "LangChain", "LangGraph", "MCP", "Workflow Automation"]
+    },
+    {
+      "group": "ML & Data",
+      "items": ["PyTorch", "scikit-learn", "pandas", "NumPy", "Forecasting", "Model Evaluation", "Statistics", "Power BI", "Excel"]
+    },
+    {
+      "group": "Software",
+      "items": ["FastAPI", "Node.js", "Express.js", "React", "Next.js", "REST APIs", "WebSockets", "PostgreSQL", "MySQL", "Prisma", "Supabase"]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": ["AWS (Lambda, Step Functions, DynamoDB, S3, SAM)", "Docker", "CI/CD", "Git", "Automated Testing"]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Applied AI Specialization",
+      "issuer": "Vanderbilt University",
+      "category": "AI",
+      "url": null
+    },
+    {
+      "title": "Deep Learning",
+      "issuer": "Illinois Tech",
+      "category": "AI",
+      "url": null
+    },
+    {
+      "title": "Salesforce Agentforce Specialist",
+      "issuer": "Salesforce (100% Multi-Agent Interoperability)",
+      "category": "AI",
+      "url": null
+    },
+    {
+      "title": "Front-End Development",
+      "issuer": "Meta",
+      "category": "Software",
+      "url": null
+    },
+    {
+      "title": "Programming with JavaScript",
+      "issuer": "Meta",
+      "category": "Software",
+      "url": null
+    },
+    {
+      "title": "SQL Foundations",
+      "issuer": "Microsoft",
+      "category": "Software",
+      "url": null
+    }
+  ]
+}

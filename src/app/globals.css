@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --oak-bg: #1e2d24;
+  --oak-dark: #152019;
+  --oak-mid: #2a3f33;
+  --cream-bg: #f3efe6;
+  --cream-card: #eae3d2;
+  --cream-border: #d4cab4;
+  --ink: #1c1b18;
+  --ink-muted: #575248;
+  --coffee: #6b4423;
+  --coffee-dark: #4d3018;
+  --amber: #c47d2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--oak-bg);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle retro desktop grain & grid */
+.desktop-surface {
+  background-color: var(--oak-bg);
+  background-image:
+    radial-gradient(circle at 78% 45%, rgba(107, 68, 35, 0.22) 0%, transparent 55%),
+    linear-gradient(to right, rgba(243, 239, 230, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 230, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Retro OS Window shadow & scrollbar */
+.os-window {
+  background-color: var(--cream-bg);
+  border: 2px solid #181a18;
+  box-shadow: 6px 6px 0px rgba(10, 14, 11, 0.45);
+}
+
+.os-window-bar {
+  background-color: #1c221e;
+  color: #f3efe6;
+}
+
+.os-card {
+  background-color: var(--cream-card);
+  border: 1.5px solid #2a2c28;
+  box-shadow: 3px 3px 0px rgba(24, 26, 24, 0.14);
+}
+
+/* Marquee animation for desktop hero background ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite reverse;
+}
+
+/* Custom retro scrollbar inside windows */
+.os-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.os-scroll::-webkit-scrollbar-track {
+  background: #e3dbc8;
+}
+.os-scroll::-webkit-scrollbar-thumb {
+  background: #8c7f6a;
+  border: 1px solid #e3dbc8;
+}
+.os-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b4423;
+}
