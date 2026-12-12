@@ -1,0 +1,103 @@
+{
+  "title": "About Me",
+  "subtitle": "A short, honest look at how I got here and how I work.",
+  "storyHeading": "My Story",
+  "chapters": [
+    {
+      "id": "start",
+      "label": "01 · Where I started",
+      "text": "I study AI and Data Science at Abdur Rahman Crescent in Chennai. In the first two years I studied the basics and wasn't sure where I fit. [CONFIRM]"
+    },
+    {
+      "id": "bangalore",
+      "label": "02 · Bangalore",
+      "text": "In second year my team reached the Meta PyTorch hackathon finale in Bangalore, in the top 3% of 31,000 teams. That's where I picked up reinforcement learning, and I moved toward core machine learning after it."
+    },
+    {
+      "id": "setbacks",
+      "label": "03 · Setbacks",
+      "text": "It hasn't been a straight line. Some projects didn't work out and some competitions I didn't win. I kept my faith, kept working, and trusted that effort doesn't go to waste."
+    },
+    {
+      "id": "odoo",
+      "label": "04 · Odoo",
+      "text": "I reached the Odoo Hackathon finals in Coimbatore and lost. I decided I would win it. I came back, got selected again at Hyderabad, and won 1st place (INR 45,000)."
+    },
+    {
+      "id": "now",
+      "label": "05 · Now",
+      "text": "I've done three internships and built AI agents, workflows and software on AWS and GCP. I'm still building, and I keep going with the same belief: do the work, keep faith, and the rest will follow. [CONFIRM]"
+    }
+  ],
+  "howIWorkHeading": "How I Work",
+  "acronym": [
+    {
+      "letter": "G",
+      "word": "Goal",
+      "line": "start with one clear target"
+    },
+    {
+      "letter": "R",
+      "word": "Routine",
+      "line": "show up the same way every day"
+    },
+    {
+      "letter": "I",
+      "word": "Iterate",
+      "line": "ship it, test it, improve it"
+    },
+    {
+      "letter": "N",
+      "word": "Never skip",
+      "line": "discipline means no zero days"
+    },
+    {
+      "letter": "D",
+      "word": "Deliver",
+      "line": "finish and show the result"
+    }
+  ],
+  "planningNote": "I have long-term goals, but I plan in short steps: a few days or weeks at a time, then adjust.",
+  "ronaldoImage": {
+    "src": "/photos/Ronaldo image.jpg",
+    "alt": "Portrait of Cristiano Ronaldo in a dark suit",
+    "caption": "Hard work beats talent. - Inspired by Cristiano Ronaldo"
+  },
+  "beyondWorkHeading": "Beyond Work",
+  "hobbies": [
+    {
+      "id": "sports",
+      "label": "Sports",
+      "phrase": "playing casually, for fun (football included)"
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "phrase": "unwinding after long builds"
+    },
+    {
+      "id": "friends",
+      "label": "Time with friends",
+      "phrase": "hanging out when I get the chance"
+    },
+    {
+      "id": "family",
+      "label": "Family",
+      "phrase": "spending quality time and talking through my plans"
+    },
+    {
+      "id": "planning",
+      "label": "Planning ahead",
+      "phrase": "short-term goals and strategy for the coming days"
+    },
+    {
+      "id": "tech",
+      "label": "Tech",
+      "phrase": "keeping up with new technology, including things I haven't used yet, just to understand what they are and how they work"
+    }
+  ],
+  "closingImage": {
+    "src": "/photos/my image 3.jpg",
+    "alt": "Portrait of Shoaib Ahmed Sheriff in a dark blue suit and tie"
+  }
+}
