@@ -52,7 +52,7 @@ export function OSWindow({
   };
 
   const desktopStyle: React.CSSProperties = maximized
-    ? { zIndex, left: 12, top: 56, right: 12, bottom: 68 }
+    ? { zIndex, left: 12, top: 56, right: 12, bottom: 56 }
     : {
         zIndex,
         left: `${pos.x}px`,
@@ -64,10 +64,10 @@ export function OSWindow({
       aria-label={title}
       onMouseDown={onFocus}
       style={desktopStyle}
-      className={`os-window fixed flex flex-col overflow-hidden rounded-md transition-shadow ${
+      className={`os-window absolute flex flex-col overflow-hidden rounded-md transition-shadow ${
         maximized
-          ? "inset-x-3 top-14 bottom-16"
-          : `inset-x-2 top-14 bottom-16 md:inset-auto ${widthClass} md:max-h-[calc(100vh-140px)]`
+          ? "inset-x-3 top-14 bottom-14"
+          : `inset-x-2 top-14 bottom-14 md:inset-auto ${widthClass} md:max-h-[calc(100%-116px)]`
       }`}
     >
       {/* Window Title Bar */}
