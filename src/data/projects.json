@@ -87,7 +87,7 @@
       "whatItIs": "Pramaan is an enterprise invoice-verification and payment-hold system that stops risky outbound payments until the real human approver signs that exact payment on their enrolled phone using Android StrongBox hardware keys. It combines an ADK payables agent using Vertex AI Gemini and Model Armor with an operations console, mock ERP, and verification portal. A team project built with Prajit, where I built the majority of the system including the web consoles and agent side.",
       "problem": "Accounts teams face invoice tampering, prompt-injection attacks in automated payables pipelines, and executive impersonation scams requesting urgent wire transfers.",
       "need": "High-value corporate payments need cryptographic proof that the designated approver authorized the exact payee and amount, plus defenses against manipulated invoice text.",
-      "whyIBuiltIt": "Built as a team project with Prajit to explore hardware-backed payment authorization and prompt-injection-resistant AI payables workflows on Google Cloud. [CONFIRM]",
+      "whyIBuiltIt": "Built as a team project with Prajit to explore hardware-backed payment authorization and prompt-injection-resistant AI payables workflows on Google Cloud.",
       "scope": {
         "does": [
           "Screens invoices and payment intents through a Vertex AI Gemini payables agent protected by Model Armor against prompt injection.",
@@ -224,10 +224,10 @@
     "codePlatform": "huggingface",
     "videoUrl": null,
     "details": {
-      "whatItIs": "Orvix Candidate Ranker is a deterministic, 100% offline candidate discovery and ranking engine built for the Redrob Hackathon and hosted on Hugging Face Spaces. It streams large JSON/JSONL candidate datasets, filters out fabricated 'honeypot' profiles using rule-based integrity checks, and scores valid candidates across six weighted criteria plus a behavioral engagement multiplier. A Streamlit sandbox UI lets users upload candidate files and inspect the Top 100 ranked results with generated reasoning. [CONFIRM]",
+      "whatItIs": "Orvix Candidate Ranker is a deterministic, 100% offline candidate discovery and ranking engine built for the Redrob Hackathon and hosted on Hugging Face Spaces. It streams large JSON/JSONL candidate datasets, filters out fabricated 'honeypot' profiles using rule-based integrity checks, and scores valid candidates across six weighted criteria plus a behavioral engagement multiplier. A Streamlit sandbox UI lets users upload candidate files and inspect the Top 100 ranked results with generated reasoning.",
       "problem": "Recruiting teams evaluating tens of thousands of candidate profiles need fast, explainable shortlisting without expensive LLM API calls or falling for inflated, inconsistent resumes.",
       "need": "High-volume candidate screening requires strict latency and memory bounds alongside automated detection of impossible experience or skill claims.",
-      "whyIBuiltIt": "Built by Team Orvix for the Redrob Intelligent Candidate Discovery & Ranking Challenge to rank 100,000 profiles deterministically within strict CPU and memory limits. [CONFIRM]",
+      "whyIBuiltIt": "Built by Team Orvix for the Redrob Intelligent Candidate Discovery & Ranking Challenge to rank 100,000 profiles deterministically within strict CPU and memory limits.",
       "scope": {
         "does": [
           "Detects honeypot profiles by checking duration mismatches, zero-month expert skill claims, and anomalous connection-to-endorsement ratios.",
@@ -297,7 +297,7 @@
       "whatItIs": "DudeX HRMS is a multi-tenant Human Resources Management System engineered for Indian statutory payroll compliance and enterprise tenant isolation. Built with React, TanStack Router/Query, and Supabase, it enforces strict data separation at the database layer using PostgreSQL Row-Level Security (RLS). It includes face-recognition kiosk attendance provisioning, automated payroll calculations, and an audited internal admin panel.",
       "problem": "Growing companies need multi-tenant HR software that isolates employee records strictly per organization while accurately handling Indian payroll deductions like PF, ESI, TDS, and PT.",
       "need": "Relying solely on frontend checks for multi-tenancy risks cross-tenant data leaks, and manual statutory payroll calculations are error-prone.",
-      "whyIBuiltIt": "Built to create a scalable, multi-tenant HRMS SaaS architecture (DudeX HRMS) with database-enforced isolation and Indian payroll logic. [CONFIRM]",
+      "whyIBuiltIt": "Built to create a scalable, multi-tenant HRMS SaaS architecture (DudeX HRMS) with database-enforced isolation and Indian payroll logic.",
       "scope": {
         "does": [
           "Isolates tenants via subdomain routing and PostgreSQL RLS policies tied to authenticated user mappings.",
@@ -332,7 +332,7 @@
       "whatItIs": "Docto is a full-stack healthcare appointment and practice management platform deployed live on Netlify (frontend), Render (FastAPI backend), and Supabase (PostgreSQL). Patients can search doctors by specialty, availability, and location via Google Maps, book time slots with Razorpay payments, and access digital prescriptions. Doctors manage flexible schedules and subscriptions, while admins oversee platform transactions and commissions.",
       "problem": "Patients struggle to find nearby specialists with real-time slot availability and keep track of paper prescriptions, while clinics need structured booking and fee management.",
       "need": "A unified web platform connects patients, doctors, and clinic admins with transparent slot availability, digital prescriptions, and automated payment handling.",
-      "whyIBuiltIt": "Built as a full-stack healthcare platform to connect patients with doctors through real-time booking, location search, and digital medical records. [CONFIRM]",
+      "whyIBuiltIt": "Built as a full-stack healthcare platform to connect patients with doctors through real-time booking, location search, and digital medical records.",
       "scope": {
         "does": [
           "Provides live patient, doctor, and admin flows at https://doctofrontend.netlify.app backed by FastAPI Swagger docs on Render.",
@@ -437,7 +437,7 @@
       "whatItIs": "VID-LIVE is a deepfake-resilient banking authentication prototype designed for high-value fund transfers (Rs. 50,000 and above). Built with React 18, FastAPI, and PostgreSQL, it adds a 6-step webcam liveness and anti-deepfake verification flow using browser-side MediaPipe FaceMesh and a CPU-only Hugging Face ONNX deepfake detection model. Each session computes a 100-point Trust Score across 3D geometry, AI deepfake confidence, reaction timing, and micro-expressions.",
       "problem": "Traditional OTP and password logins cannot stop attackers using AI face-swaps or deepfake video feeds to bypass remote banking verification on large transfers.",
       "need": "High-value transactions need multi-signal liveness and deepfake checks that run fast on standard hardware without requiring expensive GPUs.",
-      "whyIBuiltIt": "Built as a banking security prototype (IOB-ORVIX) to demonstrate CPU-friendly deepfake-resilient authentication for high-value transfers. [CONFIRM]",
+      "whyIBuiltIt": "Built as a banking security prototype (IOB-ORVIX) to demonstrate CPU-friendly deepfake-resilient authentication for high-value transfers.",
       "scope": {
         "does": [
           "Implements Customer ID + password login, OTP verification, dashboard, and fund transfers that trigger VID-LIVE at >= Rs. 50,000.",

@@ -6,7 +6,7 @@
     {
       "id": "start",
       "label": "01 · Where I started",
-      "text": "I study AI and Data Science at Abdur Rahman Crescent in Chennai. In the first two years I studied the basics and wasn't sure where I fit. [CONFIRM]"
+      "text": "I study AI and Data Science at Abdur Rahman Crescent in Chennai. In the first two years I studied the basics and wasn't sure where I fit."
     },
     {
       "id": "bangalore",
@@ -26,7 +26,7 @@
     {
       "id": "now",
       "label": "05 · Now",
-      "text": "I've done three internships and built AI agents, workflows and software on AWS and GCP. I'm still building, and I keep going with the same belief: do the work, keep faith, and the rest will follow. [CONFIRM]"
+      "text": "I've done three internships and built AI agents, workflows and software on AWS and GCP. I'm still building, and I keep going with the same belief: do the work, keep faith, and the rest will follow."
     }
   ],
   "howIWorkHeading": "How I Work",
