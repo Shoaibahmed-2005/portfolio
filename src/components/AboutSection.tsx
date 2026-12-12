@@ -30,51 +30,59 @@ export function AboutSection() {
   return (
     <div className="space-y-8">
       {/* Header & Quick Links */}
-      <div className="border-b border-[#d4cab4] pb-5">
-        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#6b4423]">
-          {profile.location}
-        </p>
-        <h3 className="mt-1 text-2xl font-black text-[#1c1b18] sm:text-3xl">
-          {profile.name}
-        </h3>
-        <p className="mt-1.5 text-sm text-[#3a362e]">{aboutData.subtitle}</p>
+      <div className="flex flex-col gap-5 border-b border-[#d4cab4] pb-5 sm:flex-row sm:items-center">
+        <ProtectedImage
+          src={profile.photos.about}
+          alt="Portrait of Shoaib Ahmed Sheriff"
+          className="mx-auto h-36 w-36 shrink-0 rounded-lg border-2 border-[#181a18] bg-[#eae3d2] shadow-[4px_4px_0px_#181a18] sm:mx-0 sm:h-40 sm:w-40"
+          imgClassName="h-full w-full object-cover object-top"
+        />
+        <div>
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#6b4423]">
+            {profile.location}
+          </p>
+          <h3 className="mt-1 text-2xl font-black text-[#1c1b18] sm:text-3xl">
+            {profile.name}
+          </h3>
+          <p className="mt-1.5 text-sm text-[#3a362e]">{aboutData.subtitle}</p>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#1e2d24] px-3 py-1.5 text-xs font-bold text-[#f3efe6] hover:bg-[#2a3f33]"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            GitHub
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#eae3d2] px-3 py-1.5 text-xs font-bold text-[#1c1b18] hover:bg-[#d4cab4]"
-          >
-            <Linkedin className="h-3.5 w-3.5 text-[#6b4423]" aria-hidden="true" />
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#eae3d2] px-3 py-1.5 text-xs font-bold text-[#1c1b18] hover:bg-[#d4cab4]"
-          >
-            <Mail className="h-3.5 w-3.5 text-[#6b4423]" aria-hidden="true" />
-            Email
-          </a>
-          {profile.resumeUrl && (
+          <div className="mt-4 flex flex-wrap gap-2.5">
             <a
-              href={profile.resumeUrl}
-              download="Resume_Shoaib_Ahmed.pdf"
-              className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#6b4423] px-3 py-1.5 text-xs font-bold text-[#f3efe6] hover:bg-[#4d3018]"
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#1e2d24] px-3 py-1.5 text-xs font-bold text-[#f3efe6] hover:bg-[#2a3f33]"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download Resume
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              GitHub
             </a>
-          )}
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#eae3d2] px-3 py-1.5 text-xs font-bold text-[#1c1b18] hover:bg-[#d4cab4]"
+            >
+              <Linkedin className="h-3.5 w-3.5 text-[#6b4423]" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#eae3d2] px-3 py-1.5 text-xs font-bold text-[#1c1b18] hover:bg-[#d4cab4]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#6b4423]" aria-hidden="true" />
+              Email
+            </a>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                download="Resume_Shoaib_Ahmed.pdf"
+                className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#181a18] bg-[#6b4423] px-3 py-1.5 text-xs font-bold text-[#f3efe6] hover:bg-[#4d3018]"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Download Resume
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
