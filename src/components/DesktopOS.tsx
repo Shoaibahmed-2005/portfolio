@@ -641,6 +641,22 @@ export function DesktopOS() {
                             <p className="mt-0.5 text-xs text-[#3a362e]">
                               {cert.issuer}
                             </p>
+                            <div className="mt-2">
+                              {cert.url ? (
+                                <a
+                                  href={cert.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6b4423] hover:underline"
+                                >
+                                  Verify Credential <ExternalLink className="h-3 w-3" />
+                                </a>
+                              ) : (
+                                <span className="font-mono text-[11px] text-[#575248]">
+                                  Credential link unavailable
+                                </span>
+                              )}
+                            </div>
                           </div>
                         ))}
                       </div>
