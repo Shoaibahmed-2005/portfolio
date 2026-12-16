@@ -65,28 +65,27 @@ export function OSWindow({
     : maximized
       ? { zIndex, left: 10, top: 10, right: 10, bottom: 10 }
       : {
-          zIndex,
-          left: `${pos.x}px`,
-          top: `${pos.y}px`,
-        };
+        zIndex,
+        left: `${pos.x}px`,
+        top: `${pos.y}px`,
+      };
 
   return (
     <section
       aria-label={title}
       onMouseDown={onFocus}
       style={windowStyle}
-      className={`os-window flex flex-col overflow-hidden rounded-md transition-shadow ${
-        !isDesktop
+      className={`os-window flex flex-col overflow-hidden rounded-md transition-shadow ${!isDesktop
           ? "fixed inset-x-2.5 top-14 bottom-16"
           : maximized
             ? "absolute inset-2.5"
             : `absolute ${widthClass} md:max-h-[calc(100%-24px)]`
-      }`}
+        }`}
     >
       {/* Window Title Bar */}
       <div
         onPointerDown={handleDragStart}
-        className="os-window-bar flex shrink-0 cursor-grab items-center justify-between border-b-2 border-[#181a18] px-3 py-2 active:cursor-grabbing"
+        className="os-window-bar flex shrink-0 touch-none cursor-grab items-center justify-between border-b-2 border-[#181a18] px-3 py-2 active:cursor-grabbing"
       >
         <div className="flex items-center gap-2">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#c47d2b]" />
@@ -124,7 +123,7 @@ export function OSWindow({
       </div>
 
       {/* Window Content */}
-      <div className="os-scroll flex-1 overflow-y-auto p-4 sm:p-6">
+      <div className="os-scroll flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
         {children}
       </div>
     </section>

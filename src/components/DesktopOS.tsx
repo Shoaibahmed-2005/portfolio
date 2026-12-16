@@ -123,6 +123,23 @@ export function DesktopOS() {
   const featuredProjects = getFeaturedProjects();
   const isAboutVisible =
     openWindows.includes("about") && !minimizedWindows.includes("about");
+  const hasVisibleWindow = openWindows.some(
+    (id) => !minimizedWindows.includes(id)
+  );
+
+  useEffect(() => {
+    if (!hasVisibleWindow) {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [hasVisibleWindow]);
 
   const expYears = useMemo(() => {
     const yrs = Array.from(new Set(profile.experience.map((e) => e.year)));
@@ -395,6 +412,14 @@ export function DesktopOS() {
               </div>
             </div>
           </main>
+
+          {/* Mobile backdrop behind open window to prevent background scroll/interaction */}
+          {hasVisibleWindow && (
+            <div
+              aria-hidden="true"
+              className="fixed inset-0 z-25 bg-[#0e1511]/65 backdrop-blur-[2px] md:hidden"
+            />
+          )}
 
           {/* Open OS Windows */}
           {openWindows.map((winId) => {
